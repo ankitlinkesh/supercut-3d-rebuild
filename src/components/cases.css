@@ -1,0 +1,85 @@
+.cs { background: var(--tone); transition: background-color 0.2s; }
+.cs__head {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px 48px;
+  padding-top: clamp(100px, 12vw, 180px); padding-bottom: clamp(40px, 5vw, 72px);
+}
+.cs__head .label { grid-column: 1 / -1; }
+.cs__title { font-size: clamp(3.4rem, 10vw, 11rem); }
+.cs__note { max-width: 30ch; font-size: 14px; color: var(--mute); }
+
+.cs__pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.cs__slides { position: absolute; inset: 0; }
+.cs__slide { position: absolute; inset: 0; }
+
+/* the big media frame */
+.cs__frame {
+  position: absolute; top: 12vh; bottom: 12vh; right: var(--gutter); width: 58vw;
+  overflow: hidden; border-radius: 4px; background: #000; will-change: clip-path, transform;
+}
+.cs__slide--b .cs__frame { right: auto; left: var(--gutter); width: 56vw; }
+.cs__frame img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.cs__tag {
+  position: absolute; left: 14px; top: 14px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(7, 6, 10, 0.6); backdrop-filter: blur(8px);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* secondary, layered image */
+.cs__inset {
+  position: absolute; width: 17vw; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px;
+  left: calc(var(--gutter) + 18vw); bottom: 7vh; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+  outline: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 6px;
+}
+.cs__slide--b .cs__inset { left: calc(var(--gutter) + 47vw); bottom: auto; top: 8vh; width: 14vw; }
+.cs__inset img { width: 100%; height: 125%; object-fit: cover; }
+
+.cs__copy {
+  position: absolute; left: var(--gutter); top: 18vh; width: min(30vw, 470px); z-index: 2;
+}
+.cs__slide--b .cs__copy { left: auto; right: var(--gutter); top: 18vh; width: min(28vw, 440px); }
+.cs__mask { display: block; overflow: hidden; }
+.cs__reveal { display: block; }
+.cs__meta { display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.cs__meta .cs__mask:last-child { color: var(--mute); }
+.cs__h {
+  margin-top: 20px; font-weight: 750; font-variation-settings: "wdth" 112;
+  font-size: clamp(1.9rem, 3.1vw, 3.4rem); line-height: 0.98; letter-spacing: -0.035em;
+}
+.cs__desc { margin-top: 20px; font-size: 15px; line-height: 1.55; color: #d4d1da; }
+.cs__approach { margin-top: 16px; font-size: 14px; color: var(--mute); }
+.cs__approach .label { color: var(--accent); margin-right: 6px; }
+
+/* persistent UI */
+.cs__ui { position: absolute; left: 0; right: 0; bottom: 4vh; z-index: 3; display: flex; align-items: flex-end; gap: 32px; pointer-events: none; }
+.cs__count { display: flex; align-items: baseline; gap: 8px; font-weight: 800; font-variation-settings: "wdth" 125; }
+.cs__count-n { display: block; height: 1em; overflow: hidden; font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1; color: var(--accent); }
+.cs__count-n > span { display: flex; flex-direction: column; transition: transform 0.7s var(--ease); }
+.cs__count-n b { display: block; height: 1em; }
+.cs__count-t { color: var(--mute); font-size: 14px; }
+.cs__bars { display: flex; gap: 6px; width: 180px; padding-bottom: 10px; }
+.cs__bars i { flex: 1; height: 2px; background: var(--line); transition: background-color 0.5s; }
+.cs__bars i.is-on { background: var(--accent); }
+
+.cs__index {
+  position: absolute; right: 0; bottom: 4vh; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+}
+.cs__index button { font-size: 13px; color: var(--mute); transition: color 0.3s; text-align: right; }
+.cs__index button .label { margin-right: 6px; }
+.cs__index button:hover, .cs__index button.is-active { color: var(--paper); }
+.cs__index button.is-active .label { color: var(--accent); }
+
+/* ---------- small screens and reduced motion: stacked, no pin ---------- */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .cs__head { grid-template-columns: 1fr; }
+  .cs__pin { height: auto; overflow: visible; }
+  .cs__slides { position: static; }
+  .cs__ui, .cs__index { display: none; }
+  .cs__slide, .cs__slide--b { position: relative; display: flex; flex-direction: column; padding: 0 var(--gutter) 72px; background: var(--tone-own, transparent); }
+  .cs__frame, .cs__slide--b .cs__frame { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 5; }
+  .cs__inset, .cs__slide--b .cs__inset { position: absolute; width: 34vw; left: auto; right: calc(var(--gutter) + 12px); top: auto; bottom: auto; margin-top: -24vw; display: none; }
+  .cs__copy, .cs__slide--b .cs__copy { position: relative; inset: auto; width: 100%; padding: 0; margin-top: 22px; background: none; backdrop-filter: none; }
+  .cs__h { font-size: clamp(1.9rem, 8vw, 2.8rem); }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .cs__frame, .cs__slide--b .cs__frame { aspect-ratio: 16 / 10; }
+}

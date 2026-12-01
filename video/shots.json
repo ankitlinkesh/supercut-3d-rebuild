@@ -1,0 +1,77 @@
+{
+  "_note": "Shot list for MiniMax-H3 text-to-video. All clips are AI-generated concept footage and are labelled as such on the site. No real people, brands, logos or readable text.",
+  "shots": [
+    {
+      "id": "hero-flythrough",
+      "use": "Hero, scroll-scrubbed frame sequence",
+      "model": "MiniMax-H3",
+      "resolution": "2K",
+      "duration": 12,
+      "ratio": "16:9",
+      "prompt": "One continuous, slow, perfectly smooth camera move through an empty professional film studio at night. Start wide and high above a black cyclorama stage filled with soft haze, then glide down and forward past tall softbox light stands, C-stands and coiled cables toward a single cinema camera on a tripod in the centre of the stage. Finish by pushing straight into the front lens of the cinema camera until the glass fills the frame with subtle lime-green and coral lens reflections. Moody low-key lighting, deep blacks, volumetric light beams cutting through haze, anamorphic look, shallow depth of field, photorealistic, 24fps cinema. No people, no text, no logos. Constant forward motion, no cuts."
+    },
+    {
+      "id": "hero-mobile",
+      "use": "Hero on phones (portrait)",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 10,
+      "ratio": "9:16",
+      "prompt": "Slow continuous vertical-frame camera move descending through haze in a dark empty film studio, past a tall softbox and light stands, toward a cinema camera on a tripod, ending in a push into its front lens with lime-green and coral reflections. Low-key cinematic lighting, volumetric beams, photorealistic, no people, no text, no logos, no cuts."
+    },
+    {
+      "id": "case-calder",
+      "use": "Case study: insurance policy launch (fictional)",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 8,
+      "ratio": "16:9",
+      "prompt": "Warm documentary-style shot of a family kitchen table in soft morning window light, an adviser's hands sliding a printed policy document across the table to a couple, slow dolly-in, shallow depth of field, natural skin tones, faces mostly out of frame, cinematic 35mm look. No readable text, no logos."
+    },
+    {
+      "id": "case-brightmoor",
+      "use": "Case study: manufacturing safety (fictional)",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 8,
+      "ratio": "16:9",
+      "prompt": "Industrial plant interior with steel machinery and pipework, a technician in a hard hat and gloves attaching a red safety lock to an isolation switch, macro close-up then slow pull-back, sparks of cool blue light and coral accents, haze, high contrast cinematic lighting, photorealistic. No readable text, no logos."
+    },
+    {
+      "id": "case-aster",
+      "use": "Case study: CPR training (fictional)",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 8,
+      "ratio": "16:9",
+      "prompt": "Bright clean training room, overhead top-down shot of hands performing chest compressions on a CPR training mannequin on a wooden floor, steady rhythmic motion, soft cool daylight, gentle slow camera rotation, documentary realism, faces out of frame. No readable text, no logos."
+    },
+    {
+      "id": "case-fennix",
+      "use": "Case study: drinks brand launch (fictional)",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 8,
+      "ratio": "16:9",
+      "prompt": "High-speed product cinematography: three unlabeled glass bottles of brightly coloured sparkling drinks, orange, lime green and coral pink, on a black glossy surface, a splash of liquid and bubbles erupting in slow motion, orbiting camera move, crisp rim lighting, premium commercial look. No labels, no text, no logos."
+    },
+    {
+      "id": "case-quayline",
+      "use": "Case study: logistics explainer (fictional)",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 8,
+      "ratio": "16:9",
+      "prompt": "Modern warehouse at dusk, a worker scanning a parcel with a handheld scanner, then the camera follows the parcel gliding along a conveyor belt past tall shelving, smooth tracking shot, cool teal and warm sodium lighting, shallow depth of field, cinematic realism. No readable text, no logos."
+    },
+    {
+      "id": "transition-lens",
+      "use": "Transition into case studies",
+      "model": "MiniMax-H3",
+      "resolution": "768P",
+      "duration": 5,
+      "ratio": "16:9",
+      "prompt": "Extreme macro of a cinema lens iris diaphragm opening from closed to fully open, metallic blades sliding, a burst of soft white light through the glass, black background, slow motion, photorealistic. No text."
+    }
+  ]
+}

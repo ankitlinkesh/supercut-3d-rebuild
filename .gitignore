@@ -1,0 +1,12 @@
+node_modules/
+dist/
+_downloads/
+test-shots/
+blender/*.png
+blender/movie-camera.blend
+blender/movie-camera-src.glb
+video/raw/
+video/.env
+video/.venv/
+video/models/
+*.log
