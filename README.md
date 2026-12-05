@@ -30,7 +30,7 @@ ScrollTrigger, Lenis smooth scroll. Plain CSS per component, no UI framework.
 | Header / menu | `components/Header.tsx`, `Menu.tsx` | Hides on scroll down, full-screen menu on tablet/phone (Esc closes) |
 | Hero | `components/Hero.tsx`, `three/HeroScene.tsx` | BlendKit cinema camera on a reflective floor; scroll slides it to centre and takes it apart |
 | Studio statement | `components/Manifesto.tsx` | Words light up as you scroll |
-| Case studies | `components/CaseStudies.tsx` | Pinned, one project at a time, snaps between projects; stacked on phones and with reduced motion |
+| Case studies | `components/CaseStudies.tsx`, `three/CaseStudyScene.tsx` | Twelve projects on an interactive 3D card rail: drag to spin, click or use the index. Each story shows industry, problem, urgency, work, result and duration. CSS coverflow fallback on phones, reduced motion and devices without WebGL |
 | Services | `components/Services.tsx` | Pinned list: all five film types start collapsed and drop down one at a time as you scroll |
 | The kit (3D showcase) | `components/Showcase.tsx`, `three/ShowcaseScene.tsx` | Drag to rotate; hotspots and list rotate the camera to each part |
 | Process | `components/Process.tsx` | Horizontal scroll on desktop, stacked on phones |
@@ -74,9 +74,9 @@ Pass absolute paths; relative ones resolve against Blender's own folder.
 
 ## Content notes
 
-- **Case studies are fictional concepts.** Client names are invented and the
-  site labels each one "Concept · fictional client". Replace with real work
-  when available.
+- **Case studies are fictional concepts.** Client names are invented, each
+  story is labelled "Concept", and the result figures are illustrative rather
+  than audited client results. Replace with real work when available.
 - Photography is licensed Pexels stock (sources in `public/img/IMAGE-SOURCES.md`).
 - The contact form has no backend. It opens an email to
   `hello@supercutstudios.com`; confirm that address before launch.

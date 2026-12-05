@@ -36,12 +36,14 @@ const topOf = (page, sel) => page.evaluate((s) => Math.round(document.querySelec
   }
 
   // case studies: jump via index
-  await page.evaluate(() => { const b = document.querySelector(".cs__pin").parentElement; window.scrollTo(0, b.getBoundingClientRect().top + scrollY + 10); });
-  await page.waitForTimeout(1500);
-  await page.click(".cs__index button:nth-child(4)");
-  await page.waitForTimeout(2600);
-  const active = await page.locator(".cs__index button.is-active").innerText();
+  await page.evaluate(() => document.querySelector("#work").scrollIntoView());
+  await page.waitForTimeout(2200);
+  await page.click(".cs3__index li:nth-child(4) button");
+  await page.waitForTimeout(1200);
+  const active = await page.locator(".cs3__index button.is-active").innerText();
   check("case index jumps to project 4", active.includes("Fennix"), active.replace(/\s+/g, " "));
+  check("case detail shows the result metric", /\d/.test(await page.locator(".cs3__metric").innerText()));
+  check("case detail has the six story parts", (await page.locator(".cs3__fact dt").count()) === 5 && (await page.locator(".cs3__pill").innerText()).length > 0);
 
   // services accordion
   await page.evaluate(() => document.querySelector("#services").scrollIntoView());
@@ -142,7 +144,7 @@ const topOf = (page, sel) => page.evaluate((s) => Math.round(document.querySelec
   await page.goto(base, { waitUntil: "load" });
   await page.waitForTimeout(1200);
   check("reduced motion: no pinned case spacer", (await page.locator(".pin-spacer").count()) === 0);
-  check("reduced motion: case slides stacked visible", await page.locator("#case-aster").isVisible());
+  check("reduced motion: case coverflow visible", (await page.locator(".cs3__card.is-on").isVisible()) && (await page.locator(".cs3__card").count()) === 12);
   check("reduced motion console clean", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }

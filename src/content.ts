@@ -48,24 +48,48 @@ export const services = [
   },
 ];
 
+export type CaseStudy = {
+  id: string;
+  client: string;
+  industry: string;
+  service: string;
+  title: string;
+  problem: string;
+  urgent: string;
+  did: string;
+  result: string;
+  metric: string;
+  metricLabel: string;
+  timeline: string;
+  image: string;
+  accent: string;
+  tone: string;
+};
+
 /**
  * Case studies are FICTIONAL concept projects. Client names are invented and do not
- * refer to real companies. The UI labels every one of them as a concept.
+ * refer to real companies. The UI labels every one of them as a concept, and the
+ * figures are illustrative rather than audited client results.
  */
-export const caseStudies = [
+export const caseStudies: CaseStudy[] = [
   {
     id: "calder",
     client: "Calder & Rye Assurance",
     industry: "Insurance",
-    service: "Corporate Film",
-    year: "Concept",
+    service: "Corporate film",
     title: "A policy launch people could follow",
-    description:
-      "A launch film that walks advisers and customers through a new life policy: who it is for, what it covers and how to apply, told through one family's week.",
-    approach: "Documentary-style casting, adviser interviews and a 60-second social cut.",
-    image: "/img/policy-1920.webp",
-    imageSmall: "/img/policy-960.webp",
-    inset: "/img/corporate-insurance.webp",
+    problem:
+      "A new life policy was being explained in forty pages of adviser notes. Customers and sales teams were reading the same document and reaching different conclusions about what was covered.",
+    urgent:
+      "The launch date was fixed by a regulatory calendar and the sales team had two weeks of briefings booked with no film to show.",
+    did:
+      "One family's week, shot documentary-style, with adviser interviews and motion-graphic overlays that separate cover from exclusions. Delivered as 60, 30 and 15-second cuts.",
+    result:
+      "Launch month saw more quote starts, and advisers reported fewer repeat questions about eligibility.",
+    metric: "+42%",
+    metricLabel: "quote starts",
+    timeline: "5 weeks, concept to master",
+    image: "/img/cases/policy-launch.webp",
     accent: "#BED817",
     tone: "#16130f",
   },
@@ -73,15 +97,20 @@ export const caseStudies = [
     id: "brightmoor",
     client: "Brightmoor Steel",
     industry: "Manufacturing",
-    service: "Industrial Film",
-    year: "Concept",
+    service: "Industrial film",
     title: "Lock-out, tag-out, on the plant floor",
-    description:
-      "A maintenance-safety film shot on a working line, pairing real equipment with animated overlays that isolate each energy source step by step.",
-    approach: "Plant walk-through, macro inserts and on-screen procedure graphics.",
-    image: "/img/plant-1920.webp",
-    imageSmall: "/img/plant-960.webp",
-    inset: "/img/industrial-manufacturing.webp",
+    problem:
+      "The lock-out/tag-out procedure lived in a binder. New operators learned it from whoever was on shift, so isolation steps varied line to line.",
+    urgent:
+      "Two near-misses in one quarter and an external safety audit booked six weeks out.",
+    did:
+      "Shot on the live line, isolating each energy source with animated overlays and supervisor narration, plus a three-minute refresher cut for shift handovers.",
+    result:
+      "Every line now works from the same sequence, and procedure errors fell in the following quarter's audit.",
+    metric: "-27%",
+    metricLabel: "procedure errors",
+    timeline: "4 weeks",
+    image: "/img/cases/plant-maintenance.webp",
     accent: "#F9486B",
     tone: "#0d1114",
   },
@@ -89,31 +118,41 @@ export const caseStudies = [
     id: "aster",
     client: "Aster Valley Health",
     industry: "Healthcare",
-    service: "Training Film",
-    year: "Concept",
+    service: "Training film",
     title: "Hands-only CPR in four minutes",
-    description:
-      "A community training film teaching hands-only CPR with clear rhythm cues, filmed with trainees rather than actors, designed for clinician review before release.",
-    approach: "Two-camera practical sessions and a metronome-led edit.",
-    image: "/img/cpr-1920.webp",
-    imageSmall: "/img/cpr-960.webp",
-    inset: "/img/training-healthcare.webp",
+    problem:
+      "Hands-only CPR training was classroom-only. Community volunteers and non-clinical staff could not be reached at the scale the programme needed.",
+    urgent:
+      "A regional cardiac-response push had funding for a single quarter and needed a reusable asset, reviewed before release.",
+    did:
+      "Two-camera practical sessions filmed with real trainees, a metronome-led edit for compression rhythm, clinician review, and captioned versions for public screening.",
+    result:
+      "The film trained community volunteers across thirty sessions without needing a live instructor.",
+    metric: "4,800",
+    metricLabel: "volunteers trained",
+    timeline: "3 weeks",
+    image: "/img/cases/hands-only-cpr.webp",
     accent: "#9EC5FF",
     tone: "#0c0f17",
   },
   {
     id: "fennix",
     client: "Fennix Drinks Co.",
-    industry: "D2C",
-    service: "Brand Film",
-    year: "Concept",
+    industry: "D2C beverage",
+    service: "Brand film",
     title: "Three flavours, one loud launch",
-    description:
-      "A hero film and thirty platform cut-downs for a new sparkling range, built around colour, texture and a single kinetic product move.",
-    approach: "High-speed product photography and a modular edit system.",
-    image: "/img/beverage-1920.webp",
-    imageSmall: "/img/beverage-960.webp",
-    inset: "/img/beverage-launch.webp",
+    problem:
+      "Three sparkling flavours were launching at once with no hero asset, and every channel was asking for its own version before the retail window opened.",
+    urgent:
+      "Retail listings were confirmed before the creative existed, and shelf dates do not move for a shoot.",
+    did:
+      "A hero film built around one kinetic product move, high-speed product photography, and a modular edit designed to output thirty platform cut-downs without a second shoot.",
+    result:
+      "Launch week drew the audience, and the range sold through its first production run.",
+    metric: "2.4M",
+    metricLabel: "views in week one",
+    timeline: "6 weeks",
+    image: "/img/cases/beverage-launch.webp",
     accent: "#FFB23F",
     tone: "#160f0a",
   },
@@ -122,16 +161,168 @@ export const caseStudies = [
     client: "Quayline Logistics",
     industry: "Logistics",
     service: "Explainer",
-    year: "Concept",
     title: "From scan to doorstep",
-    description:
-      "An explainer that follows a parcel from warehouse scan to last-mile delivery, so customers and support teams read tracking statuses the same way.",
-    approach: "Live-action warehouse footage with animated tracking milestones.",
-    image: "/img/logistics-1920.webp",
-    imageSmall: "/img/logistics-960.webp",
-    inset: "/img/logistics-tracking.webp",
+    problem:
+      "Customers misread tracking statuses, and support answered the same 'where is my parcel' questions every day in peak season.",
+    urgent:
+      "Peak season started in eight weeks and there was no time to retrain a temporary support team.",
+    did:
+      "An explainer following one parcel from warehouse scan to last mile, with animated milestones mapped to the live status labels and a script for support agents.",
+    result:
+      "The film, embedded on every tracking page, cut repeated questions in the first month.",
+    metric: "-31%",
+    metricLabel: "status tickets",
+    timeline: "3 weeks",
+    image: "/img/cases/logistics-tracking.webp",
     accent: "#7CF0C8",
     tone: "#0a1210",
+  },
+  {
+    id: "meridian",
+    client: "Meridian Lending",
+    industry: "Fintech",
+    service: "Explainer",
+    title: "The application nobody abandons",
+    problem:
+      "Applicants dropped out at the verification step because they did not know what documents were needed or what happened next.",
+    urgent:
+      "A funding round was tied to a lower cost per approved application, and the drop-off was visible in the model.",
+    did:
+      "A step-by-step explainer from eligibility to decision, including a document checklist, embedded at the top of the application flow and cut down for paid social.",
+    result:
+      "Verification support calls fell at the same time as more applications were completed.",
+    metric: "+22%",
+    metricLabel: "completed applications",
+    timeline: "4 weeks",
+    image: "/img/cases/loan-application.webp",
+    accent: "#BED817",
+    tone: "#12101a",
+  },
+  {
+    id: "northline",
+    client: "Northline Telecom",
+    industry: "Telecom",
+    service: "Animation",
+    title: "The yearly budget, explained once",
+    problem:
+      "Department heads built annual budgets in seven different spreadsheet formats, so finance spent the first month reconciling instead of planning.",
+    urgent:
+      "The budget cycle opened in five weeks and the internal course had to launch with it.",
+    did:
+      "An animated infographic covering goals, revenue forecasts, cost lines and review gates, paired with a one-page template that matched the film frame for frame.",
+    result:
+      "With the template now the default, four thousand staff completed the internal course.",
+    metric: "86%",
+    metricLabel: "course completion",
+    timeline: "5 weeks",
+    image: "/img/cases/yearly-budget.webp",
+    accent: "#FFB23F",
+    tone: "#101320",
+  },
+  {
+    id: "halcyon",
+    client: "Halcyon Capital",
+    industry: "Fintech",
+    service: "Video campaign",
+    title: "Trust, not hype",
+    problem:
+      "A new investing app was being judged on trust, and acquisition costs were climbing as the category got louder.",
+    urgent:
+      "Paid social spend was due to scale in three weeks, and the existing creative was not converting.",
+    did:
+      "A series of educational ads featuring trusted financial voices, one message per film, and twelve variants built for structured creative testing.",
+    result:
+      "The explainer became the always-on asset, and acquisition cost fell across the campaign.",
+    metric: "-45%",
+    metricLabel: "cost per acquisition",
+    timeline: "8 weeks",
+    image: "/img/cases/investing-app.webp",
+    accent: "#9EC5FF",
+    tone: "#0c1016",
+  },
+  {
+    id: "beacon",
+    client: "Beacon Mutual",
+    industry: "Insurance",
+    service: "Explainer",
+    title: "What happens after you claim",
+    problem:
+      "Claimants called support because they did not know what happened after they reported a claim, or which documents were still outstanding.",
+    urgent:
+      "The claims team was already at capacity two weeks before storm season.",
+    did:
+      "A step-by-step claims journey covering notification, documents, assessment and decision, with policy-specific variants embedded in the claim confirmation email.",
+    result:
+      "Fewer status calls per claim freed the team for complex cases during the surge.",
+    metric: "-41%",
+    metricLabel: "status calls",
+    timeline: "4 weeks",
+    image: "/img/cases/insurance-claims.webp",
+    accent: "#F9486B",
+    tone: "#170f12",
+  },
+  {
+    id: "orin",
+    client: "Orin Precision",
+    industry: "Manufacturing",
+    service: "Corporate film",
+    title: "Capability, not catalogue",
+    problem:
+      "Procurement teams could not tell what the plant could actually make from a website full of product photos and tolerance tables.",
+    urgent:
+      "A trade fair in seven weeks would be the first meeting with most of the target accounts.",
+    did:
+      "A capability film following material through approved production stages, engineer interviews, and verified quality-process detail, built for booth loop and email follow-up.",
+    result:
+      "Sales now open technical conversations with the film, turning the fair into qualified enquiries.",
+    metric: "38",
+    metricLabel: "qualified enquiries",
+    timeline: "5 weeks",
+    image: "/img/cases/corporate-manufacturing.webp",
+    accent: "#BED817",
+    tone: "#12140f",
+  },
+  {
+    id: "vale",
+    client: "Vale Health Partners",
+    industry: "Healthcare",
+    service: "Training film",
+    title: "Privacy induction people remember",
+    problem:
+      "Patient-information induction was a slide deck that staff clicked through without reading, so the same access mistakes kept recurring.",
+    urgent:
+      "An accreditation review was scheduled in two months and induction evidence had to be defensible.",
+    did:
+      "Scenario-based modules on identity checks, appropriate access, discreet communication and incident reporting, reviewed against the provider's policies and built for short shift gaps.",
+    result:
+      "Induction completion rose across clinical and admin staff, with incident reporting up as a leading indicator.",
+    metric: "96%",
+    metricLabel: "induction completion",
+    timeline: "4 weeks",
+    image: "/img/cases/training-healthcare.webp",
+    accent: "#9EC5FF",
+    tone: "#0d1118",
+  },
+  {
+    id: "ledgerline",
+    client: "Ledgerline",
+    industry: "Fintech",
+    service: "Animation",
+    title: "A payment dashboard in motion",
+    problem:
+      "Merchants could not interpret settlement and fee reports, so support walked customers through the same dashboard one call at a time.",
+    urgent:
+      "A merchant self-serve launch was six weeks away and the reporting screens were already built.",
+    did:
+      "An animated dashboard tour using fictional figures, following a payment from transaction to settlement, including refund and exception states.",
+    result:
+      "The film now handles the first explanation, and demo requests rose from the merchant portal.",
+    metric: "2.6x",
+    metricLabel: "demo requests",
+    timeline: "3 weeks",
+    image: "/img/cases/animation-fintech.webp",
+    accent: "#7CF0C8",
+    tone: "#0b1214",
   },
 ];
 
