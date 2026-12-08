@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger } from "../lib/scroll";
 import { canRun3D, reducedMotion } from "../lib/device";
 import { heroState } from "../three/state";
+import { services } from "../content";
 import "./hero.css";
 
 const HeroScene = lazy(() => import("../three/HeroScene"));
@@ -96,11 +97,26 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero__meta wrap hero__fade" aria-hidden="true">
-          <span className="label">Scroll</span>
-          <span className="hero__scrollbar"><i /></span>
-          <span className="label">Films · Explainers · Industrial · Training · Animation</span>
-        </div>
+        <nav className="hero__meta wrap hero__fade" aria-label="What we make">
+          <p className="hero__lens">One lens.<br /><em>Five ways to tell it.</em></p>
+          <ul className="hero__types">
+            {services.map((s, i) => (
+              <li key={s.id}>
+                <a
+                  href={`#service-${s.id}`}
+                  // Services owns the pinned scroll maths, so it does the jump and opens the row.
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.dispatchEvent(new CustomEvent("service:open", { detail: i }));
+                  }}
+                >
+                  <span>0{i + 1}</span>
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <p className="hero__end display" aria-hidden="true">
           Every part<br />has a purpose.

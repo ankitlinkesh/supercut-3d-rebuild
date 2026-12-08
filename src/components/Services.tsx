@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { services } from "../content";
-import { gsap, ScrollTrigger, scrollToY } from "../lib/scroll";
+import { gsap, ScrollTrigger, scrollToY, scrollToHash } from "../lib/scroll";
 import "./services.css";
 
 /** Five film types as oversized rows that drop down one at a time as the pinned list scrolls. */
@@ -46,15 +46,27 @@ export function Services() {
         list.style.minHeight = "";
       };
     });
-    return () => mm.revert();
+    // Hero "five ways" links: jump here and open that type.
+    const onOpen = (e: Event) => {
+      const i = (e as CustomEvent<number>).detail;
+      if (scrolly.current) return jump(i);
+      setOpen(i);
+      scrollToHash(`#service-${services[i].id}`);
+    };
+    window.addEventListener("service:open", onOpen);
+    return () => {
+      mm.revert();
+      window.removeEventListener("service:open", onOpen);
+    };
   }, []);
 
-  /** A click jumps the scroll position to that type (or toggles it when not pinned). */
-  const choose = (i: number) => {
-    const st = scrolly.current;
-    if (!st) return setOpen(open === i ? -1 : i);
+  const jump = (i: number) => {
+    const st = scrolly.current!;
     scrollToY(st.start + ((st.end - st.start) * (i + 0.5)) / services.length);
   };
+
+  /** A click jumps the scroll position to that type (or toggles it when not pinned). */
+  const choose = (i: number) => (scrolly.current ? jump(i) : setOpen(open === i ? -1 : i));
 
   return (
     <section id="services" ref={root} className="sv wrap" aria-labelledby="sv-title">
